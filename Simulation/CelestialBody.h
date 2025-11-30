@@ -1,22 +1,29 @@
-#ifndef CELESTIALBODY_H
-#define CELESTIALBODY_H
+// Fill out your copyright notice in the Description page of Project Settings.
 
-#include <iostream>
-#include <sstream>
-#include <vector>
-#include <string>
+#pragma once
 
-using namespace std;
+#include "CoreMinimal.h"
+#include "GameFramework/Actor.h"
+#include "CelestialBody.generated.h"
 
+UCLASS()
+class MYPROJECT_API ACelestialBody : public AActor
+{
+	GENERATED_BODY()
+	
+public:	
+	// Sets default values for this actor's properties
+	ACelestialBody(int[3], int[3]);
+	int id; 
 
-class CelestialBody {
-    public:
-        CelestialBody(const string& name, float mass, float radius);
-    private:
-        string name;
-        float mass; // in kilograms?
-        float radius; // in meters?
+protected:
+	// Called when the game starts or when spawned
+	virtual void BeginPlay() override;
+	int[3] pos;
+	int[3] vel;
+
+public:	
+	// Called every frame
+	virtual void Tick(float DeltaTime) override;
 
 };
-
-#endif // CELESTIALBODY_H
